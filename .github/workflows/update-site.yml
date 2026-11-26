@@ -1,0 +1,73 @@
+name: Update site
+
+on:
+  schedule:
+    - cron: "17 * * * *"  # every hour, at minute 17 (UTC)
+  workflow_dispatch:  # the "Run workflow" button
+  push:
+    branches: [main]
+    paths-ignore: ["data/**"]  # rebuild when the code changes
+
+permissions:
+  contents: write  # save new editorials to data/
+  pages: write  # publish the site
+  id-token: write
+  issues: write  # open the health alert issue
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Fetch editorials
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m editorials update
+
+      - name: Save new data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No changes to save"
+          else
+            git commit -m "Update editorials"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Build site
+        run: python -m editorials build
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  # A separate job, as in GitHub's Pages template: deploying in the same job
+  # sometimes ran before the uploaded artifact could be found.
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
