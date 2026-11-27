@@ -17,26 +17,25 @@
   "elmundo": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-11-25T22:36:49Z",
+   "last_new": "2026-11-27T08:35:05Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "elpais": {
-   "error": "HTTP 403",
-   "failing_since": "2026-11-26T23:48:03Z",
-   "failures": 1,
-   "last_new": "2026-11-26T05:09:14Z",
+   "error": "",
+   "failures": 0,
+   "last_new": "2026-11-27T08:35:05Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "estadao": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-11-26T23:48:03Z",
+   "last_new": "2026-11-27T08:35:05Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "folha": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-11-26T05:09:14Z",
+   "last_new": "2026-11-27T08:35:05Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "ft": {
@@ -48,7 +47,7 @@
   "lanacion": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-11-26T05:09:14Z",
+   "last_new": "2026-11-27T08:35:05Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "lancet": {
@@ -72,13 +71,13 @@
   "oglobo": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-11-26T23:48:03Z",
+   "last_new": "2026-11-27T08:35:05Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "valor": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-11-26T13:10:24Z",
+   "last_new": "2026-11-27T08:35:05Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "wapo": {
