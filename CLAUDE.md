@@ -28,6 +28,7 @@ A static site listing editorials from 15 newspapers and journals, part of the bl
 - Ask before writing a new script or tool the owner didn't ask for.
 - Keep replies and any text on the site plain and concise.
 - Test changes on sample data before pushing, then check the live site after the run.
+- Cloud sessions run in the owner's Default environment, whose network allows `editorials.nb4.org`, `nb4.org` and `e0k.github.io`, so the live site can be fetched from a session. Other hosts are blocked unless added there.
 - Commit messages: do not add `Claude-Session:` links or any other link to a chat session. A `Co-Authored-By` line is fine.
 - What can't be done from a session: creating repositories, changing repository settings, and creating keys or secrets. The owner does those; give exact click-by-click steps.
 
