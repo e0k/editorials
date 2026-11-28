@@ -23,14 +23,14 @@
   "elpais": {
    "error": "HTTP 403",
    "failing_since": "2026-11-28T20:17:23Z",
-   "failures": 1,
+   "failures": 2,
    "last_new": "2026-11-28T05:17:27Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "estadao": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-11-28T07:17:25Z",
+   "last_new": "2026-11-28T21:17:24Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "folha": {
