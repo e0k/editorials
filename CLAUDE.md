@@ -4,7 +4,7 @@ A static site listing editorials from 15 newspapers and journals, part of the bl
 
 ## How it runs
 
-- `.github/workflows/update-site.yml` runs every hour at minute 17 (UTC), and on any code push to `main`.
+- `.github/workflows/update-site.yml` runs every hour at minute 17 (UTC), and on any code push to `main`. GitHub's own `schedule` trigger skips most runs, so a cron-job.org job (owner's account) starts the workflow through `workflow_dispatch` every hour at minute 17; `schedule` stays as a fallback. The job sends a fine-grained token limited to this repository (Actions read and write). When the token expires, the owner makes a new one and pastes it into the job's `Authorization` header. The job sends `X-GitHub-Api-Version: 2022-11-28`, which GitHub stops accepting on 10 Mar 2028; change it to a newer version before then.
 - `python -m editorials update` reads every source, adds new editorials to `data/items/YYYY-MM.json` (one per line), reads article pages to fill gaps, and tracks source health in `data/health.json`. The workflow commits `data/` itself; don't hand-edit it unless fixing a specific item.
 - `python -m editorials build` writes the site to `_site/`, which is deployed with GitHub Pages (custom domain `editorials.nb4.org`; also `e0k.github.io/editorials/`).
 - When a source has failed every run for 6 hours (at least two runs) or goes quiet for longer than its `stale_days`, the job opens a GitHub issue titled "Source health alert" and closes it on recovery.
@@ -33,9 +33,8 @@ A static site listing editorials from 15 newspapers and journals, part of the bl
 
 ## Open tasks (in suggested order)
 
-1. **Make the hourly updates reliable.** GitHub's `schedule` trigger is skipping most runs (on 22–23 Nov 2026 only four scheduled runs fired in about 26 hours, roughly 11 hours apart). Short feeds can lose items in such gaps: Estadão's holds about two days, La Nación's about four items. Fix with an outside timer that calls the workflow's `workflow_dispatch` every hour, for example cron-job.org or a Cloudflare Worker with a cron trigger. Both need a fine-grained GitHub token, limited to this repository with Actions read and write, which the owner creates. Keep the `schedule` trigger as a fallback.
-2. **Connect `editorials.nb4.org`.** The owner adds a DNS CNAME record `editorials` → `e0k.github.io` where nb4.org's DNS is managed (not confirmed whether that is SiteGround or Cloudflare), then sets the custom domain under Settings → Pages and ticks "Enforce HTTPS" once available.
-3. **Check.** Whether some Lancet editorials appear in neither feed. Every editorial in both feeds starts with "[Editorial]", so the filter misses none there. The authored-by page (`https://www.thelancet.com/authored-by/The+Lancet`) refuses GitHub's servers, so this can only be compared by hand.
+1. **Connect `editorials.nb4.org`.** The owner adds a DNS CNAME record `editorials` → `e0k.github.io` where nb4.org's DNS is managed (not confirmed whether that is SiteGround or Cloudflare), then sets the custom domain under Settings → Pages and ticks "Enforce HTTPS" once available.
+2. **Check.** Whether some Lancet editorials appear in neither feed. Every editorial in both feeds starts with "[Editorial]", so the filter misses none there. The authored-by page (`https://www.thelancet.com/authored-by/The+Lancet`) refuses GitHub's servers, so this can only be compared by hand.
 
 ## Known behaviour
 
