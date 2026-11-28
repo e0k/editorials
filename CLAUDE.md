@@ -6,7 +6,7 @@ A static site listing editorials from 15 newspapers and journals, part of the bl
 
 - `.github/workflows/update-site.yml` runs every hour at minute 17 (UTC), and on any code push to `main`. GitHub's own `schedule` trigger skips most runs, so a cron-job.org job (owner's account) starts the workflow through `workflow_dispatch` every hour at minute 17; `schedule` stays as a fallback. The job sends a fine-grained token limited to this repository (Actions read and write). The token has no expiration date. If it is revoked (for example after a breach at cron-job.org), the owner makes a new one and pastes it into the job's `Authorization` header. The job sends `X-GitHub-Api-Version: 2022-11-28`, which GitHub stops accepting on 10 Mar 2028; change it to a newer version before then.
 - `python -m editorials update` reads every source, adds new editorials to `data/items/YYYY-MM.json` (one per line), reads article pages to fill gaps, and tracks source health in `data/health.json`. The workflow commits `data/` itself; don't hand-edit it unless fixing a specific item.
-- `python -m editorials build` writes the site to `_site/`, which is deployed with GitHub Pages (custom domain `editorials.nb4.org`; also `e0k.github.io/editorials/`).
+- `python -m editorials build` writes the site to `_site/`, which is deployed with GitHub Pages at `editorials.nb4.org` (DNS: CNAME `editorials` → `e0k.github.io`, HTTPS enforced). The old address `e0k.github.io/editorials/` redirects there.
 - When a source has failed every run for 6 hours (at least two runs) or goes quiet for longer than its `stale_days`, the job opens a GitHub issue titled "Source health alert" and closes it on recovery.
 - Changes are pushed straight to `main`; the site rebuilds on push.
 - History before 26 Nov 2026 is in the private repository `e0k/editorials-c` (its Actions are disabled). This repository started from a single commit of the same files.
@@ -33,8 +33,7 @@ A static site listing editorials from 15 newspapers and journals, part of the bl
 
 ## Open tasks (in suggested order)
 
-1. **Connect `editorials.nb4.org`.** The owner adds a DNS CNAME record `editorials` → `e0k.github.io` where nb4.org's DNS is managed (not confirmed whether that is SiteGround or Cloudflare), then sets the custom domain under Settings → Pages and ticks "Enforce HTTPS" once available.
-2. **Check.** Whether some Lancet editorials appear in neither feed. Every editorial in both feeds starts with "[Editorial]", so the filter misses none there. The authored-by page (`https://www.thelancet.com/authored-by/The+Lancet`) refuses GitHub's servers, so this can only be compared by hand.
+1. **Check.** Whether some Lancet editorials appear in neither feed. Every editorial in both feeds starts with "[Editorial]", so the filter misses none there. The authored-by page (`https://www.thelancet.com/authored-by/The+Lancet`) refuses GitHub's servers, so this can only be compared by hand.
 
 ## Known behaviour
 
