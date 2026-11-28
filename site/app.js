@@ -136,8 +136,18 @@
       clearTimeout(timer);
       timer = setTimeout(function () { state.q = el.q.value.trim(); changed(); }, 150);
     });
-    el.from.addEventListener("change", function () { state.from = validDate(el.from.value); changed(); });
-    el.to.addEventListener("change", function () { state.to = validDate(el.to.value); changed(); });
+    // Picking one end of the range fills the other when it is empty or would
+    // be out of order, so a single day takes one pick.
+    el.from.addEventListener("change", function () {
+      state.from = validDate(el.from.value);
+      if (state.from && (!state.to || state.to < state.from)) state.to = state.from;
+      changed();
+    });
+    el.to.addEventListener("change", function () {
+      state.to = validDate(el.to.value);
+      if (state.to && (!state.from || state.from > state.to)) state.from = state.to;
+      changed();
+    });
     el.clear.addEventListener("click", clearAll);
     el.more.addEventListener("click", showMore);
     el.form.addEventListener("submit", function (e) { e.preventDefault(); });
