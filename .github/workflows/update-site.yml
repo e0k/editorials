@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main  # newest data, even if this run waited behind another
 
       - uses: actions/setup-python@v7
         with:
