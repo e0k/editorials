@@ -21,16 +21,15 @@
    "since": "2026-11-22T15:03:20Z"
   },
   "elpais": {
-   "error": "HTTP 403",
-   "failing_since": "2026-12-02T06:17:34Z",
-   "failures": 1,
+   "error": "",
+   "failures": 0,
    "last_new": "2026-12-02T05:17:29Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "estadao": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-01T07:17:26Z",
+   "last_new": "2026-12-02T07:17:23Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "folha": {
