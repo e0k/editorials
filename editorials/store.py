@@ -12,6 +12,7 @@ An item looks like this:
   backfill  true if found on a source's first run
   tries     how many times the article page was read to fill gaps
   date      optional manual override of the listed date, "YYYY-MM-DD"
+  aliases   ids of old addresses of the same editorial (see fold_duplicates)
 """
 
 import json

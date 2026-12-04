@@ -40,6 +40,7 @@ A static site listing editorials from 15 newspapers and journals, part of the bl
 
 - Deploying runs in its own job (`deploy`, after `update`). When it ran as the last step of the same job, most runs failed with `No artifacts named "github-pages" were found`: the deploy looked for the artifact under a second after the upload. If that error comes back, data was already saved and the next run publishes.
 - WSJ and Lancet article pages refuse requests from GitHub's servers (Lancet: HTTP 403, also for the authored-by page); Bloomberg article pages have no subheadline.
+- Outlets sometimes move an editorial to a new address (a corrected headline changes the URL: The Economist, El País, Valor). Each run, `fold_duplicates` joins items from the same outlet and day that share a subheadline or have nearly the same headline (90% alike). It keeps the newest address and headline and the earliest time, and stores the old id in `aliases` so the old address is not added again.
 - Valor Econômico does not print on weekends, so it has no editorials on Saturdays and Sundays. Its `stale_days=4` covers the gap.
 
 ## Ideas not done yet

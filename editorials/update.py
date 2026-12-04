@@ -4,10 +4,12 @@ import os
 import re
 import time
 from datetime import datetime, timedelta
+from difflib import SequenceMatcher
 
 import requests
 
 from . import store
+from .dates import listed_date, reference_time
 from .parsers import GENERIC_TITLES, parse_article, parse_feed, parse_page
 from .sources import BY_KEY, SOURCES
 from .util import MAX_TRIES, canonical_url, fetch, item_id, norm, now_utc, parse_when, to_store
@@ -16,6 +18,7 @@ ENRICH_PER_RUN = 80  # article pages read per run, at most
 ENRICH_SECONDS = 300  # and for at most this long
 FAILING_HOURS = 6  # alert when a source has failed every run for this long
 ISSUE_TITLE = "Source health alert"
+SAME_TITLE = 0.9  # headlines this alike, same outlet and day, are one editorial
 SCHEMA = 2  # bump to re-run migrate() on the stored archive
 
 
@@ -69,11 +72,14 @@ def clean_title(title, source):
 def merge(source, raw, items, now, first_run):
     """Add new editorials and refresh known ones. Returns how many were new."""
     new = 0
+    aliases = {old for item in items.values() for old in item.get("aliases", [])}
     for r in raw:
         url = canonical_url(r["link"])
         if not url:
             continue
         key = item_id(url)
+        if key in aliases:  # an old address of an editorial already kept
+            continue
         title = clean_title(r["title"], source)
         published = r["published"]
         if source.feed_time == "online":
@@ -112,6 +118,60 @@ def merge(source, raw, items, now, first_run):
         }
         new += 1
     return new
+
+
+def _alike(a, b):
+    if a.get("dek") and norm(a["dek"]) == norm(b.get("dek")):
+        return True
+    words = lambda t: re.sub(r"\W+", " ", norm(t)).strip()
+    ta, tb = words(a.get("title")), words(b.get("title"))
+    return bool(ta and tb) and SequenceMatcher(None, ta, tb).ratio() >= SAME_TITLE
+
+
+def _earliest(a, b):
+    ta, tb = parse_when(a), parse_when(b)
+    if ta is None or tb is None:
+        return a or b
+    if isinstance(ta, datetime) and isinstance(tb, datetime):
+        return a if ta <= tb else b
+    return a if isinstance(ta, datetime) else b  # a full time beats a bare date
+
+
+def fold_duplicates(items):
+    """Join editorials an outlet moved to a new address (a corrected headline
+    changes the URL). Same outlet, same day, and the same subheadline or
+    nearly the same headline: keep the newest address and headline, the
+    earliest time, and remember the old id so the old address is not added
+    again. Returns how many were joined."""
+    groups = {}
+    for item in items.values():
+        source = BY_KEY.get(item["pub"])
+        if source is None:
+            continue
+        day = item.get("date") or listed_date(reference_time(item, source), source)
+        if day:
+            groups.setdefault((item["pub"], str(day)), []).append(item)
+    joined = 0
+    for group in groups.values():
+        # Newest first: the address seen last is the current one.
+        group.sort(key=lambda i: (i["seen"], i.get("online") or ""), reverse=True)
+        kept = []
+        for item in group:
+            keep = next((k for k in kept if _alike(k, item)), None)
+            if keep is None:
+                kept.append(item)
+                continue
+            keep["online"] = _earliest(keep.get("online"), item.get("online"))
+            keep["seen"] = min(keep["seen"], item["seen"])
+            keep["backfill"] = item.get("backfill", keep.get("backfill"))
+            for field in ("title", "dek", "listed", "date"):
+                if not keep.get(field) and item.get(field):
+                    keep[field] = item[field]
+            keep["aliases"] = sorted(set(keep.get("aliases", []) + item.get("aliases", []) + [item["id"]]))
+            del items[item["id"]]
+            print(f"{item['pub']}: joined {item['url']} into {keep['url']}")
+            joined += 1
+    return joined
 
 
 def gaps(item):
@@ -273,6 +333,7 @@ def run():
         print(f"{source.key}: {len(raw)} editorials listed, {new} new")
     enriched = enrich(items)
     print(f"Article pages read: {enriched}")
+    fold_duplicates(items)
     found = alerts_for(health, now)
     for line in found.values():
         print("ALERT", line)
