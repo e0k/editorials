@@ -23,7 +23,7 @@
   "elpais": {
    "error": "HTTP 403",
    "failing_since": "2026-12-06T13:17:32Z",
-   "failures": 1,
+   "failures": 2,
    "last_new": "2026-12-06T05:17:30Z",
    "since": "2026-11-22T15:03:20Z"
   },
@@ -42,7 +42,7 @@
   "ft": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-04T18:17:40Z",
+   "last_new": "2026-12-06T14:17:26Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "lanacion": {
@@ -84,7 +84,7 @@
   "wapo": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-05T11:17:25Z",
+   "last_new": "2026-12-06T14:17:26Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "wsj": {
