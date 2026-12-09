@@ -23,9 +23,8 @@
    "since": "2026-11-22T15:03:20Z"
   },
   "elpais": {
-   "error": "HTTP 403",
-   "failing_since": "2026-12-09T02:17:27Z",
-   "failures": 1,
+   "error": "",
+   "failures": 0,
    "last_new": "2026-12-08T06:17:25Z",
    "since": "2026-11-22T15:03:20Z"
   },
@@ -50,7 +49,7 @@
   "lanacion": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-08T03:17:24Z",
+   "last_new": "2026-12-09T03:17:29Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "lancet": {
