@@ -23,9 +23,8 @@
    "since": "2026-11-22T15:03:20Z"
   },
   "elpais": {
-   "error": "HTTP 403",
-   "failing_since": "2026-12-10T03:17:33Z",
-   "failures": 1,
+   "error": "",
+   "failures": 0,
    "last_new": "2026-12-09T06:17:27Z",
    "since": "2026-11-22T15:03:20Z"
   },
@@ -74,7 +73,7 @@
   "oglobo": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-09T20:17:39Z",
+   "last_new": "2026-12-10T04:17:24Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "valor": {
