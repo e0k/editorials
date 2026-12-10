@@ -19,13 +19,13 @@
   "elmundo": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-09T22:17:39Z",
+   "last_new": "2026-12-10T22:17:26Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "elpais": {
    "error": "HTTP 403",
    "failing_since": "2026-12-10T20:17:27Z",
-   "failures": 2,
+   "failures": 3,
    "last_new": "2026-12-10T05:17:25Z",
    "since": "2026-11-22T15:03:20Z"
   },
