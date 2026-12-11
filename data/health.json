@@ -23,7 +23,7 @@
   "elpais": {
    "error": "HTTP 403",
    "failing_since": "2026-12-11T00:17:38Z",
-   "failures": 1,
+   "failures": 2,
    "last_new": "2026-12-10T23:17:23Z",
    "since": "2026-11-22T15:03:20Z"
   },
@@ -36,7 +36,7 @@
   "folha": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-10T01:17:23Z",
+   "last_new": "2026-12-11T01:17:34Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "ft": {
