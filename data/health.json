@@ -69,8 +69,9 @@
    "since": "2026-11-22T15:03:20Z"
   },
   "oglobo": {
-   "error": "",
-   "failures": 0,
+   "error": "no editorial links found on the page",
+   "failing_since": "2026-12-12T22:17:27Z",
+   "failures": 1,
    "last_new": "2026-12-12T04:17:27Z",
    "since": "2026-11-22T15:03:20Z"
   },
