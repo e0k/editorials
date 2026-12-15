@@ -5,7 +5,7 @@
   "bloomberg": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-14T11:17:30Z",
+   "last_new": "2026-12-15T05:09:14Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "economist": {
@@ -23,7 +23,7 @@
   "elpais": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-14T14:17:29Z",
+   "last_new": "2026-12-15T05:09:14Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "estadao": {
