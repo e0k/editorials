@@ -1,7 +1,5 @@
 {
- "alerted": [
-  "elmundo"
- ],
+ "alerted": [],
  "schema": 2,
  "sources": {
   "bloomberg": {
@@ -19,12 +17,13 @@
   "elmundo": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-18T22:17:51Z",
+   "last_new": "2026-12-20T23:17:32Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "elpais": {
-   "error": "",
-   "failures": 0,
+   "error": "HTTP 403",
+   "failing_since": "2026-12-20T23:17:32Z",
+   "failures": 1,
    "last_new": "2026-12-20T21:17:44Z",
    "since": "2026-11-22T15:03:20Z"
   },
