@@ -21,9 +21,8 @@
    "since": "2026-11-22T15:03:20Z"
   },
   "elpais": {
-   "error": "HTTP 403",
-   "failing_since": "2026-12-21T18:57:58Z",
-   "failures": 1,
+   "error": "",
+   "failures": 0,
    "last_new": "2026-12-21T17:17:32Z",
    "since": "2026-11-22T15:03:20Z"
   },
@@ -42,7 +41,7 @@
   "ft": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-20T14:25:08Z",
+   "last_new": "2026-12-21T19:17:32Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "lanacion": {
