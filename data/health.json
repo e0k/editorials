@@ -23,7 +23,7 @@
   "elpais": {
    "error": "HTTP 403",
    "failing_since": "2026-12-22T11:17:31Z",
-   "failures": 5,
+   "failures": 6,
    "last_new": "2026-12-22T05:17:34Z",
    "since": "2026-11-22T15:03:20Z"
   },
@@ -60,7 +60,7 @@
   "nature": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-16T17:17:28Z",
+   "last_new": "2026-12-22T16:17:36Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "nyt": {
