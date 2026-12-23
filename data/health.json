@@ -23,7 +23,7 @@
   "elpais": {
    "error": "HTTP 403",
    "failing_since": "2026-12-23T07:17:31Z",
-   "failures": 1,
+   "failures": 2,
    "last_new": "2026-12-23T06:17:35Z",
    "since": "2026-11-22T15:03:20Z"
   },
@@ -78,7 +78,7 @@
   "valor": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-22T08:17:31Z",
+   "last_new": "2026-12-23T08:17:34Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "wapo": {
