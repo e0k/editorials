@@ -1,7 +1,5 @@
 {
- "alerted": [
-  "elpais"
- ],
+ "alerted": [],
  "schema": 2,
  "sources": {
   "bloomberg": {
@@ -23,10 +21,9 @@
    "since": "2026-11-22T15:03:20Z"
   },
   "elpais": {
-   "error": "HTTP 403",
-   "failing_since": "2026-12-23T16:17:34Z",
-   "failures": 9,
-   "last_new": "2026-12-23T06:17:35Z",
+   "error": "",
+   "failures": 0,
+   "last_new": "2026-12-23T23:17:28Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "estadao": {
