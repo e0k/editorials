@@ -1,5 +1,7 @@
 {
- "alerted": [],
+ "alerted": [
+  "nature"
+ ],
  "schema": 2,
  "sources": {
   "bloomberg": {
@@ -23,7 +25,7 @@
   "elpais": {
    "error": "HTTP 403",
    "failing_since": "2026-12-24T16:17:40Z",
-   "failures": 1,
+   "failures": 2,
    "last_new": "2026-12-24T14:17:31Z",
    "since": "2026-11-22T15:03:20Z"
   },
@@ -60,7 +62,7 @@
   "nature": {
    "error": "HTTP 503",
    "failing_since": "2026-12-24T11:17:27Z",
-   "failures": 6,
+   "failures": 7,
    "last_new": "2026-12-22T16:17:36Z",
    "since": "2026-11-22T15:03:20Z"
   },
