@@ -19,7 +19,7 @@
   "elmundo": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-23T22:17:47Z",
+   "last_new": "2026-12-24T20:17:28Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "elpais": {
@@ -61,7 +61,7 @@
   "nature": {
    "error": "HTTP 503",
    "failing_since": "2026-12-24T11:17:27Z",
-   "failures": 10,
+   "failures": 11,
    "last_new": "2026-12-22T16:17:36Z",
    "since": "2026-11-22T15:03:20Z"
   },
