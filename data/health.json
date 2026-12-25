@@ -37,7 +37,7 @@
   "folha": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-24T01:17:33Z",
+   "last_new": "2026-12-25T01:17:31Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "ft": {
@@ -61,7 +61,7 @@
   "nature": {
    "error": "HTTP 503",
    "failing_since": "2026-12-24T11:17:27Z",
-   "failures": 16,
+   "failures": 17,
    "last_new": "2026-12-22T16:17:36Z",
    "since": "2026-11-22T15:03:20Z"
   },
