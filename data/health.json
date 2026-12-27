@@ -28,7 +28,7 @@
   "elpais": {
    "error": "HTTP 403",
    "failing_since": "2026-12-27T11:17:27Z",
-   "failures": 1,
+   "failures": 2,
    "last_new": "2026-12-27T05:17:32Z",
    "since": "2026-11-22T15:03:20Z"
   },
@@ -65,14 +65,14 @@
   "nature": {
    "error": "HTTP 503",
    "failing_since": "2026-12-24T11:17:27Z",
-   "failures": 85,
+   "failures": 86,
    "last_new": "2026-12-22T16:17:36Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "nyt": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-25T11:17:32Z",
+   "last_new": "2026-12-27T12:17:31Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "oglobo": {
