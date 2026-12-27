@@ -26,8 +26,9 @@
    "since": "2026-11-22T15:03:20Z"
   },
   "elpais": {
-   "error": "",
-   "failures": 0,
+   "error": "HTTP 403",
+   "failing_since": "2026-12-27T03:17:42Z",
+   "failures": 1,
    "last_new": "2026-12-24T22:17:32Z",
    "since": "2026-11-22T15:03:20Z"
   },
@@ -52,7 +53,7 @@
   "lanacion": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-26T03:17:28Z",
+   "last_new": "2026-12-27T03:17:42Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "lancet": {
@@ -64,7 +65,7 @@
   "nature": {
    "error": "HTTP 503",
    "failing_since": "2026-12-24T11:17:27Z",
-   "failures": 75,
+   "failures": 76,
    "last_new": "2026-12-22T16:17:36Z",
    "since": "2026-11-22T15:03:20Z"
   },
