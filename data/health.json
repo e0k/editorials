@@ -25,15 +25,16 @@
    "since": "2026-11-22T15:03:20Z"
   },
   "elpais": {
-   "error": "",
-   "failures": 0,
+   "error": "HTTP 403",
+   "failing_since": "2026-12-27T06:17:30Z",
+   "failures": 1,
    "last_new": "2026-12-27T05:17:32Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "estadao": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-26T06:17:43Z",
+   "last_new": "2026-12-27T06:17:30Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "folha": {
@@ -63,7 +64,7 @@
   "nature": {
    "error": "HTTP 503",
    "failing_since": "2026-12-24T11:17:27Z",
-   "failures": 78,
+   "failures": 79,
    "last_new": "2026-12-22T16:17:36Z",
    "since": "2026-11-22T15:03:20Z"
   },
