@@ -45,7 +45,7 @@
   "ft": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-27T13:17:29Z",
+   "last_new": "2026-12-28T15:17:32Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "lanacion": {
@@ -63,7 +63,7 @@
   "nature": {
    "error": "HTTP 503",
    "failing_since": "2026-12-24T11:17:27Z",
-   "failures": 116,
+   "failures": 117,
    "last_new": "2026-12-22T16:17:36Z",
    "since": "2026-11-22T15:03:20Z"
   },
