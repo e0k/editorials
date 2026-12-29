@@ -33,7 +33,7 @@
   "estadao": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-29T06:17:34Z",
+   "last_new": "2026-12-29T07:17:47Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "folha": {
@@ -63,7 +63,7 @@
   "nature": {
    "error": "HTTP 503",
    "failing_since": "2026-12-24T11:17:27Z",
-   "failures": 134,
+   "failures": 135,
    "last_new": "2026-12-22T16:17:36Z",
    "since": "2026-11-22T15:03:20Z"
   },
