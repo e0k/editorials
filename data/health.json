@@ -25,9 +25,8 @@
    "since": "2026-11-22T15:03:20Z"
   },
   "elpais": {
-   "error": "HTTP 403",
-   "failing_since": "2026-12-29T09:17:33Z",
-   "failures": 1,
+   "error": "",
+   "failures": 0,
    "last_new": "2026-12-28T05:17:30Z",
    "since": "2026-11-22T15:03:20Z"
   },
@@ -64,7 +63,7 @@
   "nature": {
    "error": "HTTP 503",
    "failing_since": "2026-12-24T11:17:27Z",
-   "failures": 137,
+   "failures": 138,
    "last_new": "2026-12-22T16:17:36Z",
    "since": "2026-11-22T15:03:20Z"
   },
