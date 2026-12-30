@@ -19,13 +19,12 @@
   "elmundo": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-29T23:17:33Z",
+   "last_new": "2026-12-30T23:17:32Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "elpais": {
-   "error": "HTTP 403",
-   "failing_since": "2026-12-30T21:24:59Z",
-   "failures": 2,
+   "error": "",
+   "failures": 0,
    "last_new": "2026-12-30T07:17:28Z",
    "since": "2026-11-22T15:03:20Z"
   },
@@ -92,7 +91,7 @@
   "wsj": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-29T23:17:33Z",
+   "last_new": "2026-12-30T23:17:32Z",
    "since": "2026-11-22T15:03:20Z"
   }
  }
