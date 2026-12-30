@@ -1,6 +1,5 @@
 {
  "alerted": [
-  "economist",
   "lancet"
  ],
  "schema": 2,
@@ -14,7 +13,7 @@
   "economist": {
    "error": "",
    "failures": 0,
-   "last_new": "2026-12-17T16:17:28Z",
+   "last_new": "2026-12-30T09:17:31Z",
    "since": "2026-11-22T15:03:20Z"
   },
   "elmundo": {
@@ -26,7 +25,7 @@
   "elpais": {
    "error": "HTTP 403",
    "failing_since": "2026-12-30T08:17:32Z",
-   "failures": 1,
+   "failures": 2,
    "last_new": "2026-12-30T07:17:28Z",
    "since": "2026-11-22T15:03:20Z"
   },
