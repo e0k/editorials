@@ -1,5 +1,7 @@
 {
- "alerted": [],
+ "alerted": [
+  "nature"
+ ],
  "schema": 2,
  "sources": {
   "bloomberg": {
